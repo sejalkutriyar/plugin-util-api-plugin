@@ -30,6 +30,9 @@ public class RunResultHandler implements ResultHandler {
 
     @Override
     public void publishResult(final QualityGateStatus status, final String message) {
-        publishResult(status.getResult(), message);
+        // Stage-only results have no effect on the overall build.
+        if (status == QualityGateStatus.WARNING || status == QualityGateStatus.FAILED) {
+            publishResult(status.getResult(), message);
+        }
     }
 }

@@ -10,6 +10,17 @@ class RunResultHandlerTest {
     private static final String MESSAGE = "message";
 
     @Test
+    void shouldIgnoreStageOnlyResults() {
+        var run = mock(Run.class);
+        var handler = new RunResultHandler(run);
+
+        handler.publishResult(QualityGateStatus.NOTE, MESSAGE);
+        handler.publishResult(QualityGateStatus.ERROR, MESSAGE);
+
+        verifyNoInteractions(run);
+    }
+
+    @Test
     void shouldSetRunResult() {
         var run = mock(Run.class);
 
